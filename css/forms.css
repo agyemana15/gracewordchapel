@@ -1,0 +1,6 @@
+.form-box{background:#f9f9f9;padding:28px;border-radius:20px}
+.form-box label{font-weight:600;font-size:14px;display:block;margin-top:6px}
+.form-box input,.form-box textarea,.form-box select{width:100%;padding:13px;margin:8px 0 6px;border:1px solid #ddd;border-radius:10px;font-size:15px;font-family:inherit}
+.form-box input:focus,.form-box textarea:focus,.form-box select:focus{outline:none;border-color:#2d0a5e}
+.error-msg{color:red;font-size:13px;display:block;margin-bottom:10px}
+.char-counter{display:block;text-align:right;color:#888;font-size:12px;margin-bottom:8px}

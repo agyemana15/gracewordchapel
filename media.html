@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media | Grace Word Impact Chapel</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="icon" href="assets/icons/favicon.png">
+<style>
+/* ALL VIDEO SLOTS HIDDEN BY DEFAULT - JS SHOWS ONLY ONES THAT EXIST */
+.video-slot{display:none}
+.video-slot.show{display:block}
+#noVideos{display:none;text-align:center;color:#666;padding:20px}
+</style>
+</head>
+<body>
+<div class="watermark"><img src="assets/icons/favicon.png" alt=""></div>
+<div class="topbar"><div class="container"><span>📍 Santasi Anyinam, Kumasi</span><span>📞 059 647 7776 | ✉️ info@gracewordchapel.com</span></div></div>
+<header><div class="container navbar"><a href="index.html" class="logo"><img src="assets/icons/favicon.png" alt="Grace Word Impact Chapel Logo" class="logo-img"><span class="logo-text">GRACE WORD<span>IMPACT CHAPEL</span></span></a><button class="hamburger" id="hamburger">☰</button><ul class="nav-menu" id="navMenu"><button class="close-btn" id="closeMenu">×</button><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ministries.html">Ministries</a></li><li><a href="events.html">Events</a></li><li><a href="sermons.html">Sermons</a></li><li><a href="media.html" class="active">Media</a></li><li><a href="prayer.html">Prayer</a></li><li><a href="contact.html">Contact</a></li><li><a href="give.html" class="btn btn-purple">Give Online</a></li></ul></div></header>
+<section class="page-hero"><h1>Media</h1><p>Watch sermons, worship and church programmes.</p></section>
+<section class="section"><div class="container center"><span class="kicker">Watch & Be Blessed</span><h2>Latest Videos</h2>
+<!-- HIDDEN FOR OWNER ONLY: To add a video, just drop it in assets/videos/ and name it video1.mp4, video2.mp4... up to video24.mp4 OR scene3.mp4. No code change needed. Missing ones auto-hide. -->
+<div class="video-grid" id="videoGrid" style="margin-top:30px;text-align:left;">
+<div class="video-slot" data-src="assets/videos/video1.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video2.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video3.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video4.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video5.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video6.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video7.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video8.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video9.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video10.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video11.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video12.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video13.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video14.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video15.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video16.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video17.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video18.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video19.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video20.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video21.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video22.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video23.mp4"></div>
+<div class="video-slot" data-src="assets/videos/video24.mp4"></div>
+<div class="video-slot" data-src="assets/videos/scene3.mp4"></div>
+</div>
+<div id="noVideos"><p>Videos coming soon. Join us in person every Sunday 8:30 AM at Santasi Anyinam.</p><br><a href="contact.html" class="btn btn-purple">Plan Your Visit</a></div>
+</div></section>
+<footer><div class="container footer-grid"><div><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><img src="assets/icons/favicon.png" style="width:45px;height:45px;background:#fff;border-radius:50%;padding:2px;"><h4 style="margin:0;">GRACE WORD<br>IMPACT CHAPEL</h4></div><p style="font-size:14px;">A place of Grace, Word and Impact.</p></div><div><h4>Quick Links</h4><a href="about.html">About Us</a><a href="ministries.html">Ministries</a><a href="events.html">Events</a><a href="sermons.html">Sermons</a></div><div><h4>Visit</h4><a>Santasi Anyinam, Kumasi</a><a>Sunday 8:30 AM</a><a>Wednesday 6:00 PM</a><a>Friday 6:00 PM</a></div><div><h4>Contact</h4><a href="tel:0596477776">059 647 7776</a><a href="mailto:info@gracewordchapel.com">info@gracewordchapel.com</a><a href="give.html">Give Online</a><a href="prayer.html">Request Prayer</a></div></div><div class="container copy">© 2026 Grace Word Impact Chapel. All rights reserved.</div></footer>
+<script src="js/validation.js"></script><script src="js/main.js"></script>
+<script>
+// AUTO-HIDE ALL EMPTY VIDEO SLOTS - ONLY SHOW VIDEOS THAT EXIST
+document.addEventListener('DOMContentLoaded', ()=>{
+  const slots = document.querySelectorAll('.video-slot');
+  let shown = 0;
+  slots.forEach(slot=>{
+    const src = slot.getAttribute('data-src');
+    const test = document.createElement('video');
+    test.preload = 'metadata';
+    test.muted = true;
+    // If file loads, show slot + create real player. If fails, keep hidden.
+    test.addEventListener('loadedmetadata', ()=>{
+      try{
+        const v = document.createElement('video');
+        v.className = 'auto-video';
+        v.controls = true;
+        v.preload = 'metadata';
+        v.src = src;
+        slot.appendChild(v);
+        slot.classList.add('show');
+        shown++;
+        document.getElementById('noVideos').style.display = 'none';
+      }catch(e){}
+    });
+    test.addEventListener('error', ()=>{
+      // Keep hidden - do nothing, no red box
+      slot.remove();
+    });
+    // Timeout: if no answer in 4s, hide
+    setTimeout(()=>{ if(!slot.classList.contains('show')){ try{ slot.remove(); }catch(e){} } }, 4000);
+    test.src = src;
+  });
+  // If after 4.5s nothing showed, show "coming soon"
+  setTimeout(()=>{
+    if(document.querySelectorAll('.video-slot.show').length === 0){
+      document.getElementById('noVideos').style.display = 'block';
+    }
+  }, 4500);
+});
+</script>
+</body>
+</html>
