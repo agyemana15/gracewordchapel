@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Grace Word Chapel</title>
+<style>body{font-family:Arial;background:#f5f5f5;padding:20px} .box{max-width:800px;background:#fff;margin:auto;padding:20px;border-radius:12px} .card{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0} h3{border-bottom:2px solid #f5b301;padding-bottom:5px}</style>
+</head><body>
+<div class="box">
+<h2>Grace Word Chapel - Admin</h2>
+<p>Only pastor / leaders should open this page.</p>
+<button onclick="loadAll()">Refresh Data</button>
+<h3>🙏 Prayer Requests</h3><div id="prayers">Loading...</div>
+<h3>📩 Contacts</h3><div id="contacts">Loading...</div>
+<h3>💰 Donations</h3><div id="donations">Loading...</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+async function loadAll(){
+  let p = await supabaseClient.from('prayer_requests').select('*').order('created_at',{ascending:false}).limit(50);
+  document.getElementById('prayers').innerHTML = (p.data||[]).map(x=>`<div class="card"><b>${x.name}</b> - ${x.phone||''}<br>${x.prayer}<br><small>${new Date(x.created_at).toLocaleString()} | Private: ${x.is_private?'Yes':'No'}</small></div>`).join('') || 'No prayers yet';
+  let c = await supabaseClient.from('contacts').select('*').order('created_at',{ascending:false}).limit(50);
+  document.getElementById('contacts').innerHTML = (c.data||[]).map(x=>`<div class="card"><b>${x.name}</b> (${x.type}) - ${x.phone} ${x.email||''}<br>${x.message}<br><small>${new Date(x.created_at).toLocaleString()}</small></div>`).join('') || 'No contacts yet';
+  let d = await supabaseClient.from('donations').select('*').order('created_at',{ascending:false}).limit(50);
+  document.getElementById('donations').innerHTML = (d.data||[]).map(x=>`<div class="card"><b>${x.donor_name}</b> - GH₵${x.amount} - ${x.giving_type}<br>Phone: ${x.phone} | Ref: ${x.reference||''} | ${x.status}<br><small>${new Date(x.created_at).toLocaleString()}</small></div>`).join('') || 'No donations yet';
+}
+loadAll();
+</script></body></html>
