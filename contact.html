@@ -1,8 +1,36 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Contact | Grace Word Impact Chapel</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/forms.css"><link rel="icon" href="assets/icons/favicon.PNG"></head><body>
-<div class="watermark"><img src="assets/icons/favicon.PNG" alt=""></div>
-<div class="topbar"><div class="container"><span>📍 Santasi Anyinam, Kumasi</span><span>📞 059 647 7776 | ✉️ info@gracewordchapel.com</span></div></div>
-<header><div class="container navbar"><a href="index.html" class="logo"><img src="assets/icons/favicon.PNG" alt="Grace Word Impact Chapel Logo" class="logo-img"><span class="logo-text">GRACE WORD<span>IMPACT CHAPEL</span></span></a><button class="hamburger" id="hamburger">☰</button><ul class="nav-menu" id="navMenu"><button class="close-btn" id="closeMenu">×</button><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="ministries.html">Ministries</a></li><li><a href="events.html">Events</a></li><li><a href="sermons.html">Sermons</a></li><li><a href="media.html">Media</a></li><li><a href="prayer.html">Prayer</a></li><li><a href="contact.html" class="active">Contact</a></li><li><a href="give.html" class="btn btn-purple">Give Online</a></li></ul></div></header>
-<section class="page-hero"><h1>Contact Us</h1><p>We would love to hear from you.</p></section>
-<section class="section"><div class="container"><div class="grid-2"><div class="card"><div class="card-body" style="text-align:left;"><h3>Visit Us</h3><p><b>Location:</b> Santasi Anyinam, Kumasi</p><p><b>Phone:</b> 059 647 7776</p><p><b>Email:</b> info@gracewordchapel.com</p><br><p><b>Service Times:</b><br>Sunday 8:30 AM<br>Wednesday 6:00 PM<br>Friday 6:00 PM</p></div></div><div class="form-box"><form id="contactForm" novalidate><label>Full Name * (3-50 letters)</label><input type="text" name="name" placeholder="e.g. Augustine Agyemang" minlength="3" maxlength="50" pattern="[A-Za-z\s]{3,50}" data-max="50" required><label>Email * (max 100)</label><input type="email" name="email" placeholder="e.g. name@email.com" maxlength="100" data-max="100" required><label>Phone (optional, 10 digits)</label><input type="tel" name="phone" placeholder="0596477776" maxlength="15"><label>Message * (10-500 characters)</label><textarea name="message" placeholder="Your message..." rows="5" minlength="10" maxlength="500" data-max="500" required></textarea><button type="submit" class="btn btn-purple" style="width:100%;">Send Message</button></form></div></div></div></section>
-<footer><div class="container footer-grid"><div><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><img src="assets/icons/favicon.PNG" style="width:45px;height:45px;background:#fff;border-radius:50%;padding:2px;"><h4 style="margin:0;">GRACE WORD<br>IMPACT CHAPEL</h4></div><p style="font-size:14px;">A place of Grace, Word and Impact.</p></div><div><h4>Quick Links</h4><a href="about.html">About Us</a><a href="ministries.html">Ministries</a><a href="events.html">Events</a><a href="sermons.html">Sermons</a></div><div><h4>Visit</h4><a>Santasi Anyinam, Kumasi</a><a>Sunday 8:30 AM</a><a>Wednesday 6:00 PM</a><a>Friday 6:00 PM</a></div><div><h4>Contact</h4><a href="tel:0596477776">059 647 7776</a><a href="mailto:info@gracewordchapel.com">info@gracewordchapel.com</a><a href="give.html">Give Online</a><a href="prayer.html">Request Prayer</a></div></div><div class="container copy">© 2026 Grace Word Impact Chapel. All rights reserved.</div></footer>
-<script src="js/validation.js"></script><script src="js/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Grace Word Chapel</title>
+<link rel="icon" href="assets/icons/favicon.png">
+<style>body{font-family:Arial;background:#f5f5f5;padding:20px} .box{max-width:450px;background:#fff;margin:auto;padding:25px;border-radius:12px} input,textarea,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box} button{width:100%;padding:14px;margin-top:15px;background:#f5b301;border:none;border-radius:8px;font-weight:bold} label{display:block;margin-top:12px;font-weight:bold} a{color:#333;text-decoration:none;font-weight:bold}</style>
+</head><body>
+<div class="box">
+<a href="index.html">← Back to Home</a>
+<h2 style="text-align:center">Contact Us</h2>
+<form id="contactForm">
+<label>Name</label><input id="cName" required>
+<label>Phone</label><input id="cPhone" required placeholder="0551234567">
+<label>Email (optional)</label><input id="cEmail" type="email" placeholder="you@email.com">
+<label>I'm contacting about</label><select id="cType"><option>General Question</option><option>Join The Church</option><option>Visit / Directions</option><option>Testimony</option><option>Other</option></select>
+<label>Message</label><textarea id="cMsg" rows="4" required></textarea>
+<button type="submit" id="cBtn">Send Message</button>
+</form>
+<p id="cDone" style="text-align:center;color:green"></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+document.getElementById('contactForm').addEventListener('submit', async function(e){
+  e.preventDefault(); document.getElementById('cBtn').innerText='Sending...';
+  const {error} = await supabaseClient.from('contacts').insert([{
+    name: document.getElementById('cName').value,
+    phone: document.getElementById('cPhone').value,
+    email: document.getElementById('cEmail').value,
+    type: document.getElementById('cType').value,
+    message: document.getElementById('cMsg').value
+  }]);
+  if(error) alert(error.message);
+  else{ document.getElementById('cDone').innerText='Message sent! We will get back to you soon.'; document.getElementById('contactForm').reset(); }
+  document.getElementById('cBtn').innerText='Send Message';
+});
+</script></body></html>
