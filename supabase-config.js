@@ -1,3 +1,3 @@
-const SUPABASE_URL = 'PASTE_PROJECT_URL_HERE';
-const SUPABASE_KEY = 'PASTE_PUBLISHABLE_KEY_HERE';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL = 'rtmvynyboetbiddxihnf';
+const SUPABASE_KEY = 'sb_publishable_tBdvT6Tu7vI3qeAQ74Qctw_5GLyJ0Y_';
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
