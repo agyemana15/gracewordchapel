@@ -113,12 +113,22 @@ async function loadPrayers(){
     const {data, error} = await supabaseClient.from('prayer_requests').select('*').order('created_at',{ascending:false});
     if(error) throw error;
     if(!data || data.length===0){ list.innerHTML='<p style="text-align:center">No prayers yet.</p>'; return; }
-    list.innerHTML = data.map(p => `
+    const total = data.length;
+    list.innerHTML = data.map((p, index) => {
+      // Newest is at top, but its number = total - index
+      // Example: 3 prayers -> Top = #3, Middle = #2, Bottom = #1
+      const number = total - index;
+      return `
       <div class="card">
-        <b>${p.name || 'Anonymous'}</b> <span style="color:#888;font-size:12px">${p.phone||''} • ${p.is_private?'🔒 Private':'🌍 Public'}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>#${number} - ${p.name || 'Anonymous'}</b>
+          <span style="background:#f5b301;color:#000;padding:3px 10px;border-radius:20px;font-weight:bold;font-size:13px">#${number}</span>
+        </div>
+        <span style="color:#888;font-size:12px">${p.phone||''} • ${p.is_private?'🔒 Private':'🌍 Public'}</span>
         <p>${p.prayer||''}</p>
         <small style="color:#888">${new Date(p.created_at).toLocaleString()}</small>
-      </div>`).join('');
+      </div>`;
+    }).join('');
   }catch(e){ list.innerHTML='<p style="color:red">Error loading: '+e.message+'</p>'; }
 }
 if(sessionStorage.getItem('gwc_logged_in')==='yes'){ showDashboard(); }
