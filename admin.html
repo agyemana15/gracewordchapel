@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin - Prayers - Grace Word Chapel</title>
-<link rel="icon" href="assets/icons/favicon.png">
+<link rel="icon" href="assets/icons/favicon.PNG">
 <style>
 body{font-family:Arial;background:#f5f5f5;padding:20px;margin:0;position:relative}
 /* WATERMARK - church logo faint in background */
-body::before{content:"";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;background-image:url('assets/icons/favicon.png');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.07;pointer-events:none;z-index:0}
+body::before{content:"";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.07;pointer-events:none;z-index:0}
 h2{text-align:center;position:relative;z-index:1}
 .logo{display:block;margin:0 auto 10px;width:90px;height:90px;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 2px 8px rgba(0,0,0,.1);position:relative;z-index:1}
 .card{background:#fff;max-width:600px;margin:12px auto;padding:18px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);position:relative;z-index:1}
@@ -17,16 +17,16 @@ button{width:100%;padding:12px;margin-top:12px;background:#f5b301;border:none;bo
 </head><body>
 
 <div id="login">
-<img src="assets/icons/favicon.png" class="logo" alt="Grace Word Chapel Logo">
+<img src="assets/icons/favicon.PNG" class="logo" alt="Grace Word Chapel Logo">
 <h2>Pastor Login</h2><p>Enter Admin Password</p><input type="password" id="pw" placeholder="Password"><button onclick="checkPw()">Login</button><p id="err" style="color:red"></p><a href="index.html">← Back to Home</a></div>
 
 <div id="admin" style="display:none">
-<img src="assets/icons/favicon.png" class="logo" alt="Grace Word Chapel Logo">
+<img src="assets/icons/favicon.PNG" class="logo" alt="Grace Word Chapel Logo">
 <h2>🙏 Prayer Requests</h2><p style="text-align:center;position:relative;z-index:1"><button onclick="load()" style="width:auto;padding:10px 20px;background:#f5b301;border:none;border-radius:8px;font-weight:bold;cursor:pointer">Refresh ↻</button> <a href="index.html">Home</a></p><div id="list"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-const supabaseClient = supabase.createClient('https://rtmvynyboetb1ddx1hnf.supabase.co','PASTE_YOUR_FULL_KEY_HERE');
+const supabaseClient = supabase.createClient('https://rtmvynyboetbiddxihnf.supabase.co','sb_publishable_tBdvT6Tu7vI3qeAQ74Qctw_5GLyJ0Y_');
 const ADMIN_PASSWORD = 'grace2026';
 function checkPw(){
   if(document.getElementById('pw').value === ADMIN_PASSWORD){
