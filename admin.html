@@ -4,7 +4,7 @@
 <link rel="icon" href="assets/icons/favicon.PNG">
 <style>
 body{font-family:Arial;background:#f5f5f5;padding:20px;margin:0;position:relative}
-body::before{content:"";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:380px;height:380px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.30;pointer-events:none;z-index:0}
+body::before{content:"";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:380px;height:380px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.15;pointer-events:none;z-index:0}
 .box{max-width:600px;background:rgba(255,255,255,0.88);margin:auto;padding:25px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1);position:relative;z-index:1}
 .logo{display:block;margin:0 auto 10px;width:90px;height:90px;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 input{width:100%;padding:12px;margin-top:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:15px}
@@ -13,7 +13,10 @@ button.secondary{background:#eee}
 .card{background:rgba(255,255,255,0.88);padding:15px;border-radius:10px;margin-top:12px;box-shadow:0 1px 5px rgba(0,0,0,0.08)}
 .hidden{display:none}
 a{color:#333;text-decoration:none;font-weight:bold}
-h3{margin-top:25px;border-top:1px solid #ddd;padding-top:15px}
+/* TABS */
+.tabs{display:flex;gap:8px;margin:15px 0}
+.tab{flex:1;padding:12px;text-align:center;border-radius:8px;background:#eee;cursor:pointer;font-weight:bold;font-size:15px;border:2px solid transparent}
+.tab.active{background:#f5b301;border-color:#f5b301}
 </style>
 </head><body>
 
@@ -25,7 +28,7 @@ h3{margin-top:25px;border-top:1px solid #ddd;padding-top:15px}
 <input type="password" id="loginPass" placeholder="Enter Pastor Password">
 <button onclick="doLogin()">Login</button>
 <p id="loginMsg" style="text-align:center;color:red"></p>
-<p style="text-align:center;color:#888;font-size:13px">First time password: Grace2026<br>Change it after you login</p>
+<p style="text-align:center;color:#888;font-size:13px">First time password: Grace2026</p>
 </div>
 
 <!-- DASHBOARD -->
@@ -34,27 +37,45 @@ h3{margin-top:25px;border-top:1px solid #ddd;padding-top:15px}
 <h2 style="text-align:center">Pastor Dashboard 🙏</h2>
 <p style="text-align:center;color:#666">Welcome, Pastor</p>
 
+<!-- TABS -->
+<div class="tabs">
+<div class="tab active" id="tabPrayers" onclick="showTab('prayers')">🙏 Prayers</div>
+<div class="tab" id="tabPassword" onclick="showTab('password')">🔐 Change Password</div>
+</div>
+
+<!-- PRAYERS TAB -->
+<div id="prayersTab">
 <button onclick="loadPrayers()">🔄 Refresh Prayers</button>
 <div id="prayerList"><p style="text-align:center;color:#888">Loading prayers...</p></div>
+</div>
 
-<h3>🔐 Change Password</h3>
+<!-- PASSWORD TAB -->
+<div id="passwordTab" class="hidden">
+<h3 style="text-align:center">🔐 Change Password</h3>
 <input type="password" id="currentPass" placeholder="Current Password">
 <input type="password" id="newPass" placeholder="New Password (min 6 characters)">
 <input type="password" id="confirmPass" placeholder="Confirm New Password">
 <button onclick="changePassword()">Change Password</button>
 <p id="changeMsg" style="text-align:center;font-weight:bold"></p>
+</div>
 
-<button class="secondary" onclick="doLogout()">Logout</button>
+<button class="secondary" onclick="doLogout()" style="margin-top:20px">Logout</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-const SUPABASE_URL = 'https://rtmvynyboetbiddxihnf.supabase.co';
+const SUPABASE_URL = 'https://rtmvynyboetb1ddx1hnf.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_tBdvT6Tu7vI3qeAQ74Qctw_5GLyJ0Y_';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// GET SAVED PASSWORD OR USE DEFAULT
 function getPassword(){ return localStorage.getItem('gwc_admin_pass') || 'Grace2026'; }
+
+function showTab(which){
+  document.getElementById('prayersTab').classList.toggle('hidden', which!=='prayers');
+  document.getElementById('passwordTab').classList.toggle('hidden', which!=='password');
+  document.getElementById('tabPrayers').classList.toggle('active', which==='prayers');
+  document.getElementById('tabPassword').classList.toggle('active', which==='password');
+}
 
 function doLogin(){
   const entered = document.getElementById('loginPass').value;
@@ -65,17 +86,12 @@ function doLogin(){
     document.getElementById('loginMsg').innerText = 'Wrong password. Try again.';
   }
 }
-
 function showDashboard(){
   document.getElementById('loginBox').classList.add('hidden');
   document.getElementById('dashBox').classList.remove('hidden');
   loadPrayers();
 }
-
-function doLogout(){
-  sessionStorage.removeItem('gwc_logged_in');
-  location.reload();
-}
+function doLogout(){ sessionStorage.removeItem('gwc_logged_in'); location.reload(); }
 
 function changePassword(){
   const current = document.getElementById('currentPass').value;
@@ -91,7 +107,6 @@ function changePassword(){
   document.getElementById('newPass').value='';
   document.getElementById('confirmPass').value='';
 }
-
 async function loadPrayers(){
   const list = document.getElementById('prayerList');
   try{
@@ -106,7 +121,5 @@ async function loadPrayers(){
       </div>`).join('');
   }catch(e){ list.innerHTML='<p style="color:red">Error loading: '+e.message+'</p>'; }
 }
-
-// AUTO LOGIN IF ALREADY LOGGED IN THIS SESSION
 if(sessionStorage.getItem('gwc_logged_in')==='yes'){ showDashboard(); }
 </script></body></html>
