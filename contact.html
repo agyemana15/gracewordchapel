@@ -57,9 +57,11 @@ a{color:#333;text-decoration:none;font-weight:bold}
 
 <!-- 1. Load Supabase Library FIRST -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<!-- 2. Then Load Config -->
-<script src="supabase-config.js"></script>
 <script>
+const SUPABASE_URL = 'https://rtmvynyboetbiddxihnf.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_tBdvT6Tu7vI3qeAQ74Qctw_5GLyJ0Y_';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
 document.getElementById('contactForm').addEventListener('submit', async function(e){
   e.preventDefault();
   const btn = document.getElementById('sendBtn');
