@@ -8,22 +8,18 @@ body::before{content:"";position:fixed;top:50%;left:50%;transform:translate(-50%
 .box{max-width:600px;background:rgba(255,255,255,0.88);margin:auto;padding:25px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1);position:relative;z-index:1}
 .logo{display:block;margin:0 auto 10px;width:90px;height:90px;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 input{width:100%;padding:12px;margin-top:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:15px}
-button{width:100%;padding:13px;margin-top:12px;background:#f5b301;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer}
+button{width:100%;padding:9px;margin-top:8px;background:#f5b301;border:none;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer}
 button.secondary{background:#eee}
-.card{background:rgba(255,255,255,0.88);padding:15px;border-radius:10px;margin-top:12px;box-shadow:0 1px 5px rgba(0,0,0,0.08)}
+.card{background:rgba(255,255,255,0.92);padding:15px;border-radius:10px;margin-top:12px;box-shadow:0 1px 5px rgba(0,0,0,0.08)}
 .hidden{display:none}
 a{color:#333;text-decoration:none;font-weight:bold}
-/* TABS - SMALL */
 .tabs{display:flex;gap:6px;margin:10px 0}
-.tab{flex:1;padding:7px 5px;text-align:center;border-radius:20px;background:#eee;cursor:pointer;font-weight:bold;font-size:12px;border:1px solid transparent}
+.tab{flex:1;padding:7px 3px;text-align:center;border-radius:20px;background:#eee;cursor:pointer;font-weight:bold;font-size:12px;border:1px solid transparent}
 .tab.active{background:#f5b301;border-color:#f5b301}
-
-/* SMALLER BUTTONS TOO */
-button{padding:9px;margin-top:8px;font-size:13px;border-radius:20px}
+.badge{background:#f5b301;color:#000;padding:3px 10px;border-radius:20px;font-weight:bold;font-size:12px}
+.badge-blue{background:#2196F3;color:#fff;padding:3px 10px;border-radius:20px;font-weight:bold;font-size:12px}
 </style>
 </head><body>
-
-<!-- LOGIN -->
 <div class="box" id="loginBox">
 <a href="index.html">← Back to Home</a>
 <img src="assets/icons/favicon.PNG" class="logo" alt="Grace Word Chapel Logo">
@@ -31,28 +27,25 @@ button{padding:9px;margin-top:8px;font-size:13px;border-radius:20px}
 <input type="password" id="loginPass" placeholder="Enter Pastor Password">
 <button onclick="doLogin()">Login</button>
 <p id="loginMsg" style="text-align:center;color:red"></p>
-<p style="text-align:center;color:#888;font-size:13px"><!--First time password: Grace2026--></p>
+<p style="text-align:center;color:#888;font-size:13px">First time password: Grace2026</p>
 </div>
-
-<!-- DASHBOARD -->
 <div class="box hidden" id="dashBox">
 <img src="assets/icons/favicon.PNG" class="logo" alt="Grace Word Chapel Logo">
 <h2 style="text-align:center">Pastor Dashboard 🙏</h2>
 <p style="text-align:center;color:#666">Welcome, Pastor</p>
-
-<!-- TABS -->
 <div class="tabs">
 <div class="tab active" id="tabPrayers" onclick="showTab('prayers')">🙏 Prayers</div>
-<div class="tab" id="tabPassword" onclick="showTab('password')">🔐 Change Password</div>
+<div class="tab" id="tabMessages" onclick="showTab('messages')">💬 Messages</div>
+<div class="tab" id="tabPassword" onclick="showTab('password')">🔐 Password</div>
 </div>
-
-<!-- PRAYERS TAB -->
 <div id="prayersTab">
 <button onclick="loadPrayers()">🔄 Refresh Prayers</button>
 <div id="prayerList"><p style="text-align:center;color:#888">Loading prayers...</p></div>
 </div>
-
-<!-- PASSWORD TAB -->
+<div id="messagesTab" class="hidden">
+<button onclick="loadMessages()">🔄 Refresh Messages</button>
+<div id="messageList"><p style="text-align:center;color:#888">Loading messages...</p></div>
+</div>
 <div id="passwordTab" class="hidden">
 <h3 style="text-align:center">🔐 Change Password</h3>
 <input type="password" id="currentPass" placeholder="Current Password">
@@ -61,41 +54,31 @@ button{padding:9px;margin-top:8px;font-size:13px;border-radius:20px}
 <button onclick="changePassword()">Change Password</button>
 <p id="changeMsg" style="text-align:center;font-weight:bold"></p>
 </div>
-
 <button class="secondary" onclick="doLogout()" style="margin-top:20px">Logout</button>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const SUPABASE_URL = 'https://rtmvynyboetbiddxihnf.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_tBdvT6Tu7vI3qeAQ74Qctw_5GLyJ0Y_';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 function getPassword(){ return localStorage.getItem('gwc_admin_pass') || 'Grace2026'; }
-
 function showTab(which){
   document.getElementById('prayersTab').classList.toggle('hidden', which!=='prayers');
+  document.getElementById('messagesTab').classList.toggle('hidden', which!=='messages');
   document.getElementById('passwordTab').classList.toggle('hidden', which!=='password');
   document.getElementById('tabPrayers').classList.toggle('active', which==='prayers');
+  document.getElementById('tabMessages').classList.toggle('active', which==='messages');
   document.getElementById('tabPassword').classList.toggle('active', which==='password');
+  if(which==='messages') loadMessages();
+  if(which==='prayers') loadPrayers();
 }
-
 function doLogin(){
   const entered = document.getElementById('loginPass').value;
-  if(entered === getPassword()){
-    sessionStorage.setItem('gwc_logged_in','yes');
-    showDashboard();
-  } else {
-    document.getElementById('loginMsg').innerText = 'Wrong password. Try again.';
-  }
+  if(entered === getPassword()){ sessionStorage.setItem('gwc_logged_in','yes'); showDashboard(); }
+  else { document.getElementById('loginMsg').innerText = 'Wrong password. Try again.'; }
 }
-function showDashboard(){
-  document.getElementById('loginBox').classList.add('hidden');
-  document.getElementById('dashBox').classList.remove('hidden');
-  loadPrayers();
-}
+function showDashboard(){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('dashBox').classList.remove('hidden'); loadPrayers(); }
 function doLogout(){ sessionStorage.removeItem('gwc_logged_in'); location.reload(); }
-
 function changePassword(){
   const current = document.getElementById('currentPass').value;
   const nw = document.getElementById('newPass').value;
@@ -106,9 +89,7 @@ function changePassword(){
   if(nw !== confirm){ msg.style.color='red'; msg.innerText='New passwords do not match!'; return; }
   localStorage.setItem('gwc_admin_pass', nw);
   msg.style.color='green'; msg.innerText='✅ Password changed! Use new password next time.';
-  document.getElementById('currentPass').value='';
-  document.getElementById('newPass').value='';
-  document.getElementById('confirmPass').value='';
+  document.getElementById('currentPass').value=''; document.getElementById('newPass').value=''; document.getElementById('confirmPass').value='';
 }
 async function loadPrayers(){
   const list = document.getElementById('prayerList');
@@ -118,19 +99,22 @@ async function loadPrayers(){
     if(!data || data.length===0){ list.innerHTML='<p style="text-align:center">No prayers yet.</p>'; return; }
     const total = data.length;
     list.innerHTML = data.map((p, index) => {
-      // Newest is at top, but its number = total - index
-      // Example: 3 prayers -> Top = #3, Middle = #2, Bottom = #1
       const number = total - index;
-      return `
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <b>#${number} - ${p.name || 'Anonymous'}</b>
-          <span style="background:#f5b301;color:#000;padding:3px 10px;border-radius:20px;font-weight:bold;font-size:13px">#${number}</span>
-        </div>
-        <span style="color:#888;font-size:12px">${p.phone||''} • ${p.is_private?'🔒 Private':'🌍 Public'}</span>
-        <p>${p.prayer||''}</p>
-        <small style="color:#888">${new Date(p.created_at).toLocaleString()}</small>
-      </div>`;
+      return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>#${number} - ${p.name || 'Anonymous'}</b><span class="badge">#${number}</span></div><span style="color:#888;font-size:12px">${p.phone||''} • ${p.is_private?'🔒 Private':'🌍 Public'}</span><p>${p.prayer||''}</p><small style="color:#888">${new Date(p.created_at).toLocaleString()}</small></div>`;
+    }).join('');
+  }catch(e){ list.innerHTML='<p style="color:red">Error loading: '+e.message+'</p>'; }
+}
+async function loadMessages(){
+  const list = document.getElementById('messageList');
+  list.innerHTML='<p style="text-align:center;color:#888">Loading messages...</p>';
+  try{
+    const {data, error} = await supabaseClient.from('contact_messages').select('*').order('created_at',{ascending:false});
+    if(error) throw error;
+    if(!data || data.length===0){ list.innerHTML='<p style="text-align:center">No messages yet.</p>'; return; }
+    const total = data.length;
+    list.innerHTML = data.map((m, index) => {
+      const number = total - index;
+      return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>#${number} - ${m.name || 'Anonymous'}</b><span class="badge-blue">#${number}</span></div><span style="color:#888;font-size:12px">${m.phone||''} ${m.email?'• '+m.email:''} • 📂 ${m.subject||'General'}</span><p>${m.message||''}</p><small style="color:#888">${new Date(m.created_at).toLocaleString()}</small></div>`;
     }).join('');
   }catch(e){ list.innerHTML='<p style="color:red">Error loading: '+e.message+'</p>'; }
 }
