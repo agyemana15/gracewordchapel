@@ -4,70 +4,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grace Word Chapel - Kumasi</title>
-<link rel="icon" href="assets/icons/favicon.PNG">
+<link rel="icon" type="image/PNG" href="assets/icons/favicon.PNG">
+<link rel="apple-touch-icon" href="assets/icons/favicon.PNG">
 <style>
-*{box-sizing:border-box} body{font-family:Arial;margin:0;background:#f5f5f5}
-nav{background:#fff;padding:12px 15px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px rgba(0,0,0,.08)}
-nav a{color:#333;text-decoration:none;font-weight:bold;font-size:13px}
-.hero{position:relative;text-align:center;color:#fff;padding:90px 20px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('assets/icons/favicon.PNG') center/cover}
-.hero h1{font-size:32px;margin:10px 0}
-.hero p{font-size:16px}
-.btn{display:inline-block;background:#f5b301;color:#000;padding:12px 22px;border-radius:25px;text-decoration:none;font-weight:bold;margin:5px;font-size:14px}
-.btn-white{background:#fff}
+body{font-family:Arial,sans-serif;margin:0;background:#fffdf5;color:#1a1a1a}
+nav{background:#fff;padding:12px 15px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+nav a{color:#333;text-decoration:none;font-weight:bold;font-size:14px}
+nav a.active{color:#c48800}
+.hero{position:relative;text-align:center;padding:80px 20px 70px;overflow:hidden;background:#fdf6e3}
+.hero::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;height:520px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.35;pointer-events:none}
+.hero h1,.hero p,.hero div{position:relative;z-index:1}
+.hero h1{font-size:34px;margin:10px 0;color:#1a2a6c}
+.hero p{font-size:16px;color:#333}
+.btn{display:inline-block;background:#f5b301;color:#000;padding:13px 24px;border-radius:25px;text-decoration:none;font-weight:bold;margin:5px;font-size:14px}
+.btn-white{background:#fff;color:#333;box-shadow:0 1px 5px rgba(0,0,0,.15)}
 .section{max-width:900px;margin:20px auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-h2{text-align:center}
-.give-box{background:#fff8e1;border:2px dashed #f5b301;border-radius:12px;padding:20px;margin-top:15px}
-.give-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:12px;border-radius:10px;margin-top:10px;flex-wrap:wrap}
-.copy-btn{background:#222;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:12px}
-input,textarea{width:100%;padding:12px;margin-top:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:12px;margin-top:8px;background:#f5b301;border:none;border-radius:20px;font-weight:bold;cursor:pointer}
+h2{text-align:center;color:#1a2a6c}
+.center{text-align:center;color:#555}
+.give-box{background:#fff8e1;border:2px dashed #f5b301;border-radius:12px;padding:18px;margin-top:15px;text-align:center}
+.bank-box{background:#eef4ff;border:2px dashed #2196F3;border-radius:12px;padding:18px;margin-top:12px;text-align:center}
 footer{text-align:center;padding:20px;color:#888;font-size:13px}
 </style>
 </head>
 <body>
+
 <nav>
-<a href="index.html">Home</a><a href="#about">About</a><a href="#ministries">Ministries</a><a href="#events">Events</a><a href="sermons.html">Sermons</a><a href="media.html">Media</a><a href="prayer.html">Prayer</a><a href="contact.html">Contact</a><a href="give.html" style="color:#c48800">Give Online</a>
+<a href="index.html" class="active">Home</a>
+<a href="#about">About</a>
+<a href="#ministries">Ministries</a>
+<a href="#events">Events</a>
+<a href="sermons.html">Sermons</a>
+<a href="media.html">Media</a>
+<a href="prayer.html">Prayer</a>
+<a href="contact.html">Contact</a>
+<a href="give.html">Give Online</a>
 </nav>
 
 <div class="hero">
 <h1>Welcome To Grace Word Chapel</h1>
 <p>We have found grace & have been established to share the word of God to the world.</p>
 <p>📍 Kumasi</p>
+<div>
 <a href="sermons.html" class="btn">▶️ Watch a Service</a>
 <a href="prayer.html" class="btn btn-white">🙏 Request Prayer</a>
 </div>
+</div>
 
-<div class="section" id="about"><h2>About Us</h2><p style="text-align:center">Grace Word Chapel is a place of grace, word and worship. Join us every Sunday and midweek for life-changing teachings.</p></div>
-<div class="section" id="ministries"><h2>Our Ministries</h2><p style="text-align:center">Children • Youth • Choir • Ushering • Prayer • Media • Outreach</p></div>
-<div class="section" id="events"><h2>Upcoming Events</h2><p style="text-align:center">Sunday Service • Midweek Bible Study • Prayer Meetings • Special Programs</p></div>
+<div class="section" id="about">
+<h2>About Us</h2>
+<p class="center">Grace Word Chapel is a place of grace, word and worship. Join us every Sunday and midweek for life-changing teachings.</p>
+</div>
 
-<!-- GIVE ONLINE - ON HOMEPAGE -->
+<div class="section" id="ministries">
+<h2>Our Ministries</h2>
+<p class="center">Children • Youth • Choir • Ushering • Prayer • Media • Outreach</p>
+</div>
+
+<div class="section" id="events">
+<h2>Upcoming Events</h2>
+<p class="center">Sunday Service • Midweek Bible Study • Prayer Meetings • Special Programs</p>
+</div>
+
 <div class="section" id="give">
 <h2>💛 Give Online</h2>
-<p style="text-align:center;color:#666">Your giving supports the work of God at Grace Word Chapel. Thank you for sowing.</p>
-
+<p class="center">Your giving supports the work of God at Grace Word Chapel. Thank you for sowing.</p>
 <div class="give-box">
-<h3 style="margin:0">📱 MTN Mobile Money</h3>
-<div class="give-row"><div><b>0553246677</b><br><small>GRACE WORD IMPACT CHAPEL LBG</small></div><button class="copy-btn" style="width:auto" onclick="copyText('0553246677')">Copy Number</button></div>
-<div class="give-row"><div><b>0597557920</b><br><small>GRACE WORD IMPACT CHAPEL LBG</small></div><button class="copy-btn" style="width:auto" onclick="copyText('0597557920')">Copy Number</button></div>
-<p style="font-size:13px;color:#666">Reference: Offering / Tithe / Seed / Building</p>
+<p style="margin:0;font-weight:bold">📱 MTN Mobile Money</p>
+<p style="font-size:20px;font-weight:bold;margin:8px 0 2px">0553246677 / 0597557920</p>
+<p style="margin:0;font-size:13px">GRACE WORD IMPACT CHAPEL LBG</p>
 </div>
-
-<div class="give-box">
-<h3 style="margin:0">🏦 Bank Transfer - Stanbic Bank</h3>
-<p><b>Account Name:</b> GRACE WORD IMPACT CHAPEL LBG<br>
-<b>Account Number:</b> 9040011753595<br>
-<b>Branch:</b> Stanbic Bank Adum Branch</p>
-<button class="copy-btn" style="width:auto" onclick="copyText('9040011753595')">Copy Account Number</button>
+<div class="bank-box">
+<p style="margin:0;font-weight:bold">🏦 Stanbic Bank</p>
+<p style="margin:8px 0 2px">Account Name: GRACE WORD IMPACT CHAPEL LBG</p>
+<p style="font-size:20px;font-weight:bold;margin:2px 0">Account Number: 9040011753595</p>
+<p style="margin:0;font-size:13px">Branch: Stanbic Bank Adum Branch</p>
 </div>
-
 <p style="text-align:center;margin-top:15px"><a href="give.html" class="btn">Give Now →</a></p>
 </div>
 
-<div class="section"><h2>🙏 Need Prayer?</h2><p style="text-align:center"><a href="prayer.html" class="btn">Submit Prayer Request</a></p></div>
+<div class="section">
+<h2>🙏 Need Prayer?</h2>
+<p style="text-align:center"><a href="prayer.html" class="btn">Submit Prayer Request</a></p>
+</div>
+
 <footer>© 2026 Grace Word Chapel - Kumasi | MTN MoMo: 0553246677 / 0597557920</footer>
-<script>
-function copyText(t){ navigator.clipboard.writeText(t); alert('Copied: '+t); }
-</script>
 </body>
 </html>
