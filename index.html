@@ -7,11 +7,12 @@
 <link rel="icon" type="image/PNG" href="assets/icons/favicon.PNG">
 <link rel="apple-touch-icon" href="assets/icons/favicon.PNG">
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fdf6e3;color:#1a1a1a}
+body{font-family:Arial,sans-serif;margin:0;background:#fdf6e3;color:#1a1a1a;scroll-behavior:smooth}
 nav{background:#fdf6e3;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px rgba(0,0,0,.08)}
 .nav-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
-.nav-links a{color:#222;text-decoration:none;font-weight:bold;font-size:14px}
-.nav-links a.active{color:#c48800}
+.nav-links a{color:#222;text-decoration:none;font-weight:bold;font-size:14px;padding-bottom:5px;border-bottom:3px solid transparent}
+.nav-links a.active{color:#c48800;border-bottom:3px solid #f5b301}
+.nav-links a:hover{color:#c48800;border-bottom:3px solid #f5b301}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#1a2a6c;font-weight:bold;line-height:1}
 .brand img{width:42px;height:42px;object-fit:contain;border-radius:50%;background:#fff}
 .hero{position:relative;text-align:center;padding:80px 20px 80px;overflow:hidden;background:#221d4e;color:#fff}
@@ -22,7 +23,7 @@ nav{background:#fdf6e3;padding:10px 20px;display:flex;align-items:center;justify
 .btn{display:inline-block;background:#f5b301;color:#000;padding:13px 24px;border-radius:25px;text-decoration:none;font-weight:bold;margin:5px;font-size:14px}
 .btn-white{background:#fff;color:#222;box-shadow:0 1px 5px rgba(0,0,0,.2)}
 .btn-navy{background:#221d4e;color:#fff}
-.section{max-width:900px;margin:20px auto;background:#fffdf5;padding:25px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.section{max-width:900px;margin:20px auto;background:#fffdf5;padding:25px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);scroll-margin-top:80px}
 h2{text-align:center;color:#221d4e}
 .center{text-align:center;color:#555}
 .give-box{background:#fff8e1;border:2px dashed #f5b301;border-radius:12px;padding:18px;margin-top:15px;text-align:center}
@@ -35,10 +36,10 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px;background:#fdf6
 <nav>
 <a href="index.html" class="brand"><img src="assets/icons/favicon.PNG" alt="Logo"><span>GRACE WORD<br><small style="font-size:10px;letter-spacing:2px;color:#c48800">IMPACT CHAPEL</small></span></a>
 <div class="nav-links">
-<a href="index.html" class="active">Home</a>
-<a href="#about">About</a>
-<a href="#ministries">Ministries</a>
-<a href="#events">Events</a>
+<a href="#home" id="link-home" class="active">Home</a>
+<a href="#about" id="link-about">About</a>
+<a href="#ministries" id="link-ministries">Ministries</a>
+<a href="#events" id="link-events">Events</a>
 <a href="sermons.html">Sermons</a>
 <a href="media.html">Media</a>
 <a href="prayer.html">Prayer</a>
@@ -47,7 +48,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px;background:#fdf6
 </div>
 </nav>
 
-<div class="hero">
+<div class="hero" id="home">
 <h1>Welcome To Grace Word Chapel</h1>
 <p>We have found grace & have been established to share the word of God to the world.</p>
 <p>📍 Santasi Anyinam, Kumasi</p>
@@ -95,5 +96,28 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px;background:#fdf6
 </div>
 
 <footer>© 2026 Grace Word Chapel - Kumasi | MTN MoMo: 0553246677 / 0597557920</footer>
+
+<script>
+function setActive(id){
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  var el=document.getElementById('link-'+id);
+  if(el) el.classList.add('active');
+}
+document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(){
+    setActive(this.getAttribute('href').replace('#',''));
+  });
+});
+window.addEventListener('scroll', function(){
+  var sections=['home','about','ministries','events','give'];
+  var current='home';
+  sections.forEach(function(id){
+    var sec=document.getElementById(id);
+    if(sec && window.scrollY >= sec.offsetTop - 120){ current=id; }
+  });
+  if(current==='give'){ current='home'; }
+  setActive(current);
+});
+</script>
 </body>
 </html>
