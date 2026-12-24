@@ -8,19 +8,8 @@
 <link rel="apple-touch-icon" href="assets/icons/favicon.PNG">
 <style>
   body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px;min-height:100vh;overflow-x:hidden}
-  /* WATERMARK - BIGGER THAN THE BOX, SO IT PEEKS OUT */
-  .watermark{
-    position:fixed;
-    top:50%; left:50%;
-    transform:translate(-50%, -50%);
-    z-index:0;
-    pointer-events:none;
-    opacity:0.40;
-    width:650px; height:650px;
-    max-width:95vw; max-height:95vw;
-  }
+  .watermark{position:fixed;top:50%;left:50%;transform:translate(-50%, -50%);z-index:0;pointer-events:none;opacity:0.40;width:650px;height:650px;max-width:95vw;max-height:95vw}
   .watermark img{width:100%;height:100%;object-fit:contain}
-  /* BOX SLIGHTLY SEE-THROUGH SO WATERMARK SHOWS THROUGH */
   .box{max-width:450px;background:rgba(255,255,255,0.88);margin:auto;padding:25px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);position:relative;z-index:1}
   .back{display:inline-block;text-decoration:none;color:#333;font-weight:bold;font-size:14px;margin-bottom:10px}
   .logo-top{text-align:center}
@@ -31,6 +20,14 @@
   input,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
   button{width:100%;padding:14px;margin-top:20px;background:#f5b301;color:#000;border:none;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
   .note{text-align:center;font-size:12px;color:#888;margin-top:12px}
+  .give-box{background:#fff8e1;border:2px dashed #f5b301;border-radius:12px;padding:15px;margin-top:15px}
+  .bank-box{background:#eef4ff;border:2px dashed #2196F3;border-radius:12px;padding:15px;margin-top:12px}
+  .give-box h3,.bank-box h3{margin:0 0 8px;text-align:center;font-size:16px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:10px;border-radius:10px;margin-top:8px}
+  .big{font-size:19px;font-weight:bold;letter-spacing:.5px}
+  .copy-btn{width:auto;margin:0;padding:8px 13px;background:#222;color:#fff;border-radius:20px;font-size:12px}
+  .divider{display:flex;align-items:center;gap:10px;margin:20px 0 5px;color:#888;font-weight:bold;font-size:13px}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:#ddd}
 </style>
 </head>
 <body>
@@ -44,6 +41,33 @@
   <div class="logo-top"><img src="assets/icons/favicon.PNG" alt="Grace Word Chapel Logo"></div>
   <h2>Give to Grace Word Chapel</h2>
   <p>Your giving builds the Kingdom. God bless you.</p>
+
+  <!-- MTN MOMO - DIRECT -->
+  <div class="give-box">
+    <h3>📱 MTN Mobile Money</h3>
+    <div class="row">
+      <div><span class="big">0553246677</span><br><small>GRACE WORD IMPACT CHAPEL LBG</small></div>
+      <button type="button" class="copy-btn" onclick="copyText('0553246677')">Copy</button>
+    </div>
+    <div class="row">
+      <div><span class="big">0597557920</span><br><small>GRACE WORD IMPACT CHAPEL LBG</small></div>
+      <button type="button" class="copy-btn" onclick="copyText('0597557920')">Copy</button>
+    </div>
+    <p style="font-size:12px;margin:10px 0 0">Reference: Offering / Tithe / Seed / Building</p>
+  </div>
+
+  <!-- BANK TRANSFER -->
+  <div class="bank-box">
+    <h3>🏦 Bank Transfer - Stanbic Bank</h3>
+    <p style="text-align:left;margin:5px 0"><b>Account Name:</b><br>GRACE WORD IMPACT CHAPEL LBG</p>
+    <div class="row">
+      <div><small>Account Number</small><br><span class="big">9040011753595</span></div>
+      <button type="button" class="copy-btn" onclick="copyText('9040011753595')">Copy</button>
+    </div>
+    <p style="text-align:left;margin:8px 0 0"><b>Branch:</b> Stanbic Bank Adum Branch</p>
+  </div>
+
+  <div class="divider">OR GIVE ONLINE BELOW</div>
 
   <form id="giveForm">
     <label>Full Name</label>
@@ -71,6 +95,10 @@
 
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
+function copyText(t){
+  navigator.clipboard.writeText(t);
+  alert('Copied: ' + t);
+}
 document.getElementById('giveForm').addEventListener('submit', function(e){
   e.preventDefault();
   var name = document.getElementById('donorName').value.trim();
